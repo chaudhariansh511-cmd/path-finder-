@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --foreground: #0f172a;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #818cf8;
+  --radius: 0.625rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--foreground); }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #e0e7ff; color: #312e81; }
+
+.ig-gradient-bg {
+  background: linear-gradient(118deg, #a9460d 0%, #a61e61 52%, #67278d 100%);
+  color: #fff;
+}
+.ig-feature-card {
+  background: linear-gradient(135deg, #fff8f0, #fff 78%);
+}
+.dark .ig-feature-card {
+  background: linear-gradient(135deg, #19151d, #121216 78%);
+}
+.ig-accent-text {
+  color: #8134af !important;
+}
+.dark .ig-accent-text {
+  color: #d8b4fe !important;
+}
+.ig-story-ring {
+  border: 1px solid transparent !important;
+  background: linear-gradient(var(--ig-surface, #fff), var(--ig-surface, #fff)) padding-box,
+    linear-gradient(118deg, #f58529, #dd2a7b 52%, #8134af) border-box !important;
+}
+.ig-avatar-ring {
+  border: 2px solid transparent !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-image: linear-gradient(var(--ig-surface, #fff), var(--ig-surface, #fff)),
+    linear-gradient(118deg, #f58529, #dd2a7b 52%, #8134af) !important;
+}
+.ig-gradient-badge {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--ig-surface, #fff), var(--ig-surface, #fff)) padding-box,
+    linear-gradient(118deg, #f58529, #dd2a7b 52%, #8134af) border-box;
+  color: #8134af !important;
+}
+.dark .ig-gradient-badge { color: #d8b4fe !important; }
+
+.dark {
+  --ig-surface: #121216;
+  color-scheme: dark;
+  background: #0a0a0c !important;
+  color: #fafafa !important;
+}
+.dark [class~="bg-white"], .dark [class~="bg-white/90"] { background-color: #121216 !important; }
+.dark [class~="bg-[#fafafa]"] { background-color: #0a0a0c !important; }
+.dark [class~="bg-slate-50"], .dark [class~="bg-slate-50/70"], .dark [class~="bg-slate-50/80"] { background-color: #19191f !important; }
+.dark [class~="bg-slate-100"] { background-color: #202026 !important; }
+.dark [class~="bg-indigo-50"], .dark [class~="bg-indigo-50/50"], .dark [class~="bg-indigo-50/80"] { background-color: rgb(147 51 234 / 12%) !important; }
+.dark [class~="bg-emerald-50"] { background-color: rgb(16 185 129 / 12%) !important; }
+.dark [class~="border-slate-100"], .dark [class~="border-slate-200"], .dark [class~="border-slate-200/80"] { border-color: #262626 !important; }
+.dark [class~="border-indigo-100"], .dark [class~="border-indigo-100/80"] { border-color: rgb(221 42 123 / 28%) !important; }
+.dark [class~="text-slate-950"], .dark [class~="text-slate-900"], .dark [class~="text-slate-800"], .dark [class~="text-slate-700"] { color: #fafafa !important; }
+.dark [class~="text-slate-600"], .dark [class~="text-slate-500"] { color: #a1a1aa !important; }
+.dark [class~="text-slate-400"], .dark [class~="text-slate-300"] { color: #71717a !important; }
+.dark [class~="border-slate-300"] { border-color: #404040 !important; }
+.dark [class~="hover:bg-slate-50"]:hover, .dark [class~="hover:bg-slate-50/70"]:hover { background-color: #202026 !important; }
+.dark [class~="bg-slate-900"] { background-color: #fafafa !important; color: #0a0a0c !important; }
+.dark [class~="border-white"] { border-color: #121216 !important; }
+.dark [class~="bg-white/75"] { background-color: rgb(18 18 22 / 78%) !important; }
+.dark [class~="to-white"] { --tw-gradient-to: #121216 !important; }
+.dark [class~="hover:bg-white"]:hover { background-color: #202026 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
